@@ -3,18 +3,9 @@ import asyncio
 import chromadb
 from openai import AsyncOpenAI
 from app.config import get_settings
+from .text_chunks import split_text as _split_text
 
 settings = get_settings()
-
-def _split_text(text: str, chunk_size: int = 500, overlap: int = 50) -> list[str]:
-    words = text.split()
-    chunks = []
-    i = 0
-    while i < len(words):
-        chunk = " ".join(words[i : i + chunk_size])
-        chunks.append(chunk)
-        i += chunk_size - overlap
-    return [c for c in chunks if c.strip()]
 
 async def chunk_and_store(markdown: str, source_name: str, company_id: str) -> int:
     if not markdown.strip():
